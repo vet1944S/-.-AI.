@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотограф Анна Смирнова | Выпускные альбомы</title>
+    
+    <!-- Подключение шрифта с Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ------------------- */
+        /*  1. Глобальные стили и переменные */
+        /* ------------------- */
+        :root {
+            --bg-cream: #FDF8F0;
+            --text-dark-brown: #4A403A;
+            --accent-beige: #D4B499;
+            --accent-hover: #B89A80;
+            --light-gray: #EAEAEA;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark-brown);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        /* Декоративная линия под заголовком */
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-beige);
+            margin: 15px auto 0;
+        }
+
+        /* ------------------- */
+        /*  2. Навигация */
+        /* ------------------- */
+        .main-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 248, 240, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .main-header.scrolled {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-dark-brown);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--text-dark-brown);
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-beige);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--accent-beige);
+        }
+        
+        .main-nav a:hover::after {
+             transform: scaleX(1);
+             transform-origin: left;
+        }
+        
+        /* ------------------- */
+        /*  3. Главный раздел (Hero) */
+        /* ------------------- */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* === ИЗОБРАЖЕНИЕ ИЗМЕНЕНО ЗДЕСЬ === */
+            background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1604514256679-051f04313f83?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Эффект параллакса */
+        }
+        
+        .hero-content {
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin: 20px 0 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-beige);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* ------------------- */
+        /*  4. Раздел "Обо мне" */
+        /* ------------------- */
+        #about {
+            background-color: var(--white);
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            flex-basis: 40%;
+            max-width: 350px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text {
+            flex-basis: 60%;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* ------------------- */
+        /*  5. Раздел "Портфолио" */
+        /* ------------------- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(74, 64, 58, 0.8), rgba(74, 64, 58, 0.1));
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay h3 {
+            transform: translateY(0);
+        }
+        
+        /* ------------------- */
+        /*  6. Раздел "Контакты" */
+        /* ------------------- */
+        #contact {
+            background-color: var(--text-dark-brown);
+            color: var(--bg-cream);
+        }
+
+        #contact h2, #contact h2::after {
+            color: var(--bg-cream);
+            border-color: var(--accent-beige);
+        }
+        
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-content p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-details a {
+            display: inline-block;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin: 0 20px;
+            padding: 10px;
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: var(--accent-beige);
+            transform: translateY(-3px);
+        }
+
+        /* ------------------- */
+        /*  7. Подвал (Footer) */
+        /* ------------------- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #F8F2E9; /* Чуть темнее основного фона */
+        }
+        
+        /* ------------------- */
+        /*  8. Адаптивность */
+        /* ------------------- */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav ul {
+                gap: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+             section {
+                padding: 60px 0;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-details {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <header class="main-header" id="mainHeader">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Анна Смирнова</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ГЛАВНЫЙ РАЗДЕЛ -->
+        <section id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>ЛЮБИ, ЖИВИ, ТВОРИ!</h1>
+                    <p>Сохраняю самые искренние улыбки и яркие моменты школьных и детсадовских лет.</p>
+                    <a href="#contact" class="cta-button">Заказать фотокнигу</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛ "ОБО МНЕ" -->
+        <section id="about">
+            <div class="container">
+                <h2>Обо мне</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <!-- Замените на реальное фото -->
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1288&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Фото Анны Смирновой">
+                    </div>
+                    <div class="about-text">
+                        <h3>Привет, я Анна Смирнова!</h3>
+                        <p>
+                            Рада видеть вас на моей странице! Фотография для меня — это не просто работа, а способ остановить время и сохранить самые теплые воспоминания. Я специализируюсь на создании живых и эмоциональных выпускных фотокниг.
+                        </p>
+                        <p>
+                            Моя цель — поймать неподдельные эмоции каждого ребенка, его смех, удивление и дружбу. Я верю, что лучшие кадры получаются тогда, когда дети чувствуют себя свободно и весело, поэтому на моих фотосессиях всегда царит легкая и игровая атмосфера.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛ "ПОРТФОЛИО" -->
+        <section id="portfolio">
+            <div class="container">
+                <h2>Портфолио</h2>
+                <div class="portfolio-grid">
+                    <!-- Ряд 1: Детский сад -->
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/D4B499/4A403A?text=Альбом+1" alt="Выпускной альбом для детского сада">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Детский сад</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/EAEAEA/4A403A?text=Альбом+2" alt="Выпускной альбом для детского сада">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Детский сад</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/FDF8F0/4A403A?text=Альбом+3" alt="Выпускной альбом для детского сада">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Детский сад</h3></div>
+                    </div>
+
+                    <!-- Ряд 2: Четвероклассники -->
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/B89A80/FFFFFF?text=Альбом+4" alt="Выпускной альбом для 4 класса">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>4 класс</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/4A403A/FFFFFF?text=Альбом+5" alt="Выпускной альбом для 4 класса">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>4 класс</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/D4B499/FFFFFF?text=Альбом+6" alt="Выпускной альбом для 4 класса">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>4 класс</h3></div>
+                    </div>
+
+                    <!-- Ряд 3: Старшеклассники -->
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/EAEAEA/4A403A?text=Альбом+7" alt="Выпускной альбом для старших классов">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Старшие классы</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/FDF8F0/4A403A?text=Альбом+8" alt="Выпускной альбом для старших классов">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Старшие классы</h3></div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://placehold.co/600x600/B89A80/FFFFFF?text=Альбом+9" alt="Выпускной альбом для старших классов">
+                        <div class="portfolio-overlay"><h3>Выпускной альбом<br>Старшие классы</h3></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РАЗДЕЛ "КОНТАКТЫ" -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2>Свяжитесь со мной</h2>
+                    <p>
+                        Готовы обсудить детали вашей идеальной фотокниги? Напишите или позвоните мне, и мы вместе создадим незабываемую историю!
+                    </p>
+                    <div class="contact-details">
+                        <a href="mailto:hello@annasmirnova.photo">hello@annasmirnova.photo</a>
+                        <a href="tel:+79261234567">+7 (926) 123-45-67</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Анна Смирнова. Все права защищены.</p>
+        </div>
+    </footer>
+    
+    <!-- Небольшой скрипт для тени в шапке при прокрутке -->
+    <script>
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
